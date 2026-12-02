@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsha Reddy Vanga | AI Engineer</title>
+  <meta name="description" content="Harsha Reddy Vanga — AI Engineer working on agentic AI, RAG systems, and healthcare interoperability.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f5f7f8;
+      --text: #1c2326;
+      --muted: #5b6870;
+      --accent: #2f6f7e;
+      --accent-soft: #e3eff1;
+      --border: #e2e7ea;
+      --radius: 12px;
+      --max: 960px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .logo { font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; }
+    nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 12px; }
+    .hero .role { font-size: 1.25rem; color: var(--accent); font-weight: 600; margin-bottom: 18px; }
+    .hero p { color: var(--muted); max-width: 640px; font-size: 1.08rem; margin-bottom: 28px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; border: 1.5px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.secondary { color: var(--accent); background: transparent; }
+    .btn:hover { text-decoration: none; opacity: 0.88; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt { background: var(--bg-alt); }
+    h2 { font-size: 1.7rem; margin-bottom: 32px; }
+    h2::after {
+      content: ""; display: block; width: 48px; height: 3px;
+      background: var(--accent); margin-top: 10px; border-radius: 2px;
+    }
+
+    /* Experience timeline */
+    .job { margin-bottom: 36px; }
+    .job:last-child { margin-bottom: 0; }
+    .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+    .job-head h3 { font-size: 1.15rem; }
+    .date { color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
+    .company { color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .job ul { padding-left: 20px; color: var(--muted); }
+    .job li { margin-bottom: 4px; }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .card.featured { grid-column: 1 / -1; border-color: var(--accent); }
+    .badge {
+      align-self: flex-start; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+      padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); margin-bottom: 14px; flex-grow: 1; }
+    .card ul { color: var(--muted); padding-left: 20px; margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.8rem; background: var(--bg-alt); border: 1px solid var(--border);
+      padding: 2px 10px; border-radius: 20px; color: var(--text);
+    }
+    .card-links { display: flex; gap: 16px; font-weight: 600; font-size: 0.92rem; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .skill-group h4 { font-size: 0.95rem; margin-bottom: 10px; }
+
+    /* Education */
+    .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .edu .card p { flex-grow: 0; margin-bottom: 4px; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact h2::after { margin-left: auto; margin-right: auto; }
+    .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+    .contact .btns { justify-content: center; }
+
+    footer { text-align: center; padding: 28px 0; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .hero { padding: 64px 0 48px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">HRV</a>
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <h1>Harsha Reddy Vanga</h1>
+      <div class="role">AI Engineer · Agentic AI · RAG Systems</div>
+      <p>
+        I build production-minded AI systems: multi-agent workflows for healthcare prior authorization,
+        governed RAG pipelines for FDA regulatory documents, and data pipelines that turn raw data into
+        decisions. M.S. in Data Analytics Engineering from George Mason University.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="resume.pdf" target="_blank">View Resume</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/harsha-reddy-vanga" target="_blank">LinkedIn</a>
+        <a class="btn secondary" href="https://github.com/Harsha260103" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="alt">
+    <div class="container">
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>AI Engineer Intern</h3>
+          <span class="date">Jun 2026 – Present</span>
+        </div>
+        <div class="company">Carefluence · Remote</div>
+        <ul>
+          <li>Built an end-to-end Prior Authorization automation platform with Flowise Agentflow V2, aligned with Da Vinci PAS/PDex healthcare interoperability standards.</li>
+          <li>Developed a custom TypeScript node implementing the OAuth2 client credentials flow for secure FHIR server authentication.</li>
+          <li>Designed a two-agent pipeline: a Provider Agent pulls patient clinical data from a FHIR MCP server, and a Payer Agent returns APPROVED / DENIED / PENDED determinations.</li>
+          <li>Architected a parent-child agentflow model for modular multi-payer routing.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>Graduate Teaching Assistant</h3>
+          <span class="date">Aug 2025 – May 2026</span>
+        </div>
+        <div class="company">George Mason University · Fairfax, VA</div>
+        <ul>
+          <li>TA for Big Data Needs and Analysis: graded assignments and projects, managed Canvas, and held weekly office hours.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>Data Analyst Intern</h3>
+          <span class="date">Jan 2024 – Aug 2024</span>
+        </div>
+        <div class="company">Aadhan Media Pvt. Ltd. · Hyderabad, India</div>
+        <ul>
+          <li>Analyzed large-scale content and audience datasets with Python and SQL to guide editorial and growth strategy.</li>
+          <li>Built Tableau dashboards for content performance and engagement, and automated recurring reporting with Pandas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <div class="card featured">
+          <span class="badge">Featured · Industry Capstone</span>
+          <h3>Smart Inspections: AI-Drafted FDA 483s &amp; EIRs</h3>
+          <p>
+            A full-stack governed AI platform, built with Precise Software Solutions, Inc., that helps FDA investigators
+            draft high-stakes regulatory documents with a human-in-the-loop review workflow.
+          </p>
+          <ul>
+            <li>Multi-stage RAG pipeline over a 150K-vector knowledge base (FDA IOM + Title 21 CFR) using LangChain and FAISS.</li>
+            <li>Composite confidence scoring cut the hallucination FAIL rate from 23% to 8%, with a mean citation confidence of 0.81.</li>
+            <li>OCR ingestion (Tesseract, OpenCV, PyMuPDF), e-signatures, versioning, and audit trails; deployed with Docker + Coolify + NGINX.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">FAISS</span>
+            <span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Prior Authorization Multi-Agent Platform</h3>
+          <p>Provider and Payer agents that automate prior authorization decisions using live FHIR clinical data, built during my Carefluence internship.</p>
+          <div class="tags">
+            <span class="tag">Flowise</span><span class="tag">TypeScript</span><span class="tag">FHIR</span><span class="tag">MCP</span><span class="tag">OAuth2</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Swach Campus: Litter Detection</h3>
+          <p>A drone-based platform that flies autonomous missions, detects litter with a custom YOLOv5 model, and auto-generates cleaning tickets.</p>
+          <div class="tags">
+            <span class="tag">YOLOv5</span><span class="tag">Flutter</span><span class="tag">MERN</span><span class="tag">WebSockets</span><span class="tag">DroneKit</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Facial Emotion Recognition</h3>
+          <p>A real-time CNN model that classifies human emotions from facial expressions with about 90% accuracy, using OpenCV for face detection.</p>
+          <div class="tags">
+            <span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">OpenCV</span><span class="tag">Python</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="alt">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h4>AI / ML</h4>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">Agentic AI</span><span class="tag">LLMs</span><span class="tag">OpenAI API</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Web &amp; Cloud</h4>
+          <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Linux</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Data</h4>
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Power BI</span><span class="tag">Tableau</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <h2>Education</h2>
+      <div class="edu">
+        <div class="card">
+          <h3>George Mason University</h3>
+          <p>M.S. in Data Analytics Engineering</p>
+          <p class="date">Aug 2024 – May 2026 · Fairfax, VA</p>
+        </div>
+        <div class="card">
+          <h3>Neil Gogte Institute of Technology</h3>
+          <p>B.Tech in Artificial Intelligence and Machine Learning</p>
+          <p class="date">Dec 2020 – May 2024 · Hyderabad, India</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="alt contact">
+    <div class="container">
+      <h2>Get in Touch</h2>
+      <p>I'm open to AI Engineer, ML Engineer, and Data roles. The fastest way to reach me is by email.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:hvanga@gmu.edu">hvanga@gmu.edu</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/harsha-reddy-vanga" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Harsha Reddy Vanga
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
