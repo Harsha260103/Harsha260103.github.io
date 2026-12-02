@@ -40,7 +40,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # LinkedIn blocks automated checkers, so it is skipped; email links are skipped too
-          args: --verbose --no-progress --exclude linkedin\.com --exclude-mail index.html
+          args: --verbose --no-progress --exclude linkedin\.com index.html
           fail: true
 
   deploy:
