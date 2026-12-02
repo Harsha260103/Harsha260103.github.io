@@ -1,0 +1,68 @@
+# CI/CD pipeline for my personal website
+# CI: on every push and pull request, validate the HTML and check every link.
+# CD: if the tests pass on main, deploy the site to GitHub Pages automatically.
+
+name: CI/CD - Test and Deploy Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # lets you run it manually from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test (HTML validation + link check)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate HTML
+        run: npx --yes html-validate index.html
+
+      - name: Check for broken links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn blocks automated checkers, so it is skipped; email links are skipped too
+          args: --verbose --no-progress --exclude linkedin\.com --exclude-mail index.html
+          fail: true
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: test # only runs if the test job passed
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
